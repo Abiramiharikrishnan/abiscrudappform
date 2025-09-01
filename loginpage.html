@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOGIN PAGE</title>
+    <style>
+      body{
+        background-color: aliceblue;
+      }
+      div {
+        margin-top: 60px;
+        justify-items: center;
+      }
+      button {
+        background-color: skyblue;
+        padding: 5px;
+        margin-top: 100px;
+        margin-left: 50px;
+        border: none;
+        color: black;
+      }
+      #submit {
+        margin-left: 650px;
+      }
+    
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>LOGIN PAGE</h1>
+      <form>
+        <table cellpadding="5px" cellspacing="5px">
+          <tr>
+            <td><label>Email</label></td>
+            <td><input class="email" type="email" /></td>
+          </tr>
+          <tr>
+            <td><label>Password</label></td>
+            <td><input class="password" type="text" /></td>
+          </tr>
+          <tr>
+            <td>Role</td>
+            <td>
+              <select>
+                <option></option>
+                <option>Admin</option>
+                <option>Staff</option>
+                <option>Student</option>
+              </select>
+            </td>
+          </tr>
+        </table>
+      </form>
+      <button id="submit" onclick="loginpage()">Submit</button>
+    </div>
+    <script>
+      function loginpage() {
+        let email1 = document.querySelector(".email").value;
+        let password1 = document.querySelector(".password").value;
+        let role1 = document.querySelector("select").value;
+        let a,b;
+        function fun() {
+           a = localStorage.getItem("register");
+           b = JSON.parse(a);
+        }fun()
+        if(email1){
+            let data=b.filter((x)=>x.regemail===email1)
+            if(data.length>0){
+                if(data[0].regpassword===password1){
+                    if(data[0].regrole===role1){
+                      window.alert("you logged in successfully")
+                        if(role1=="Admin"){
+                            window.location.href="adminpage.html"
+                        }else if(role1=="Staff"){
+                          window.location.href="staffpage.html"
+                        }else if(role1=="Student"){
+                          window.location.href="studentpage.html"
+                        }
+
+                        }
+
+                    else{
+                        window.alert("enter your valid role")
+                    }
+
+                }else{
+                    window.alert("enter your correct password")
+                }
+
+            }else{
+                window.alert("no user found")
+            }
+
+        }else{
+            window.alert("no data are given")
+        }
+      }
+    </script>
+  </body>
+</html

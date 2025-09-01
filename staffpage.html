@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STAFF PAGE</title>
+    <style>
+         body{
+        background-color: aliceblue;
+      }
+      div {
+        justify-items: center;
+      }
+      table {
+        margin-top: 100px;
+        border: 1px solid black;
+        border-collapse: collapse;
+        background-color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>STAFF PAGE</h1>
+      
+      <table border="1" cellpadding="5px" cellspacing="5px">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody id="stafftable"></tbody>
+      </table>
+      <table border="1" cellpadding="5px" cellspacing="5px">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody id="studenttable"></tbody>
+      </table>
+    </div>
+    <script>
+      let op = "";
+      function pages() {
+        let a = localStorage.getItem("register");
+        let b = JSON.parse(a);
+        b.map((v, i) => {
+          
+          if (v.regrole === "Staff") {
+            op = `<tr><td>${v.regname}</td><td>${v.regemail}</td><td>${v.regpassword}</td><td>${v.regrole}</td></tr>`;
+            document.querySelector("#stafftable").innerHTML += op;
+          }
+          if (v.regrole === "Student") {
+            op = `<tr><td>${v.regname}</td><td>${v.regemail}</td><td>${v.regpassword}</td><td>${v.regrole}</td></tr>`;
+            document.querySelector("#studenttable").innerHTML += op;
+          }
+        });
+      }
+      pages();
+
+      
+    
+    </script>
+  </body>
+</html>

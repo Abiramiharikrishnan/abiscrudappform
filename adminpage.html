@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ADMIN PAGE</title>
+    <style>
+         body{
+        background-color: aliceblue;
+      }
+      div {
+        justify-items: center;
+      }
+      table {
+        margin-top: 60px;
+        border: 1px solid black;
+        border-collapse: collapse;
+        background-color: white;
+      }
+      #deleteall{
+        background-color: blue;
+        margin-left: 600px;
+        padding: 10px;
+        margin-top: 50px;
+        border: none;
+      }
+      #deleteall:hover{
+        cursor: pointer;
+        color: white;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>ADMIN PAGE</h1>
+      <table border="1" cellpadding="5px" cellspacing="5px">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody id="admintable"></tbody>
+      </table>
+      <table border="1" cellpadding="5px" cellspacing="5px">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody id="stafftable"></tbody>
+      </table>
+      <table border="1" cellpadding="5px" cellspacing="5px">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody id="studenttable"></tbody>
+      </table>
+      <button id="deleteall" onclick="deleteall()">DELETE ALL DATA</button>
+    </div>
+    <script>
+      let op = "";
+      function pages() {
+        let a = localStorage.getItem("register");
+        let b = JSON.parse(a);
+        b.map((v, i) => {
+          if (v.regrole === "Admin") {
+            op = `<tr><td>${v.regname}</td><td>${v.regemail}</td><td>${v.regpassword}</td><td>${v.regrole}</td><td><button onclick="del(${i})">delete</button></td></tr>`;
+            document.querySelector("#admintable").innerHTML += op;
+          }
+          if (v.regrole === "Staff") {
+            op = `<tr><td>${v.regname}</td><td>${v.regemail}</td><td>${v.regpassword}</td><td>${v.regrole}</td><td><button onclick="del(${i})">delete</button></td></tr>`;
+            document.querySelector("#stafftable").innerHTML += op;
+          }
+          if (v.regrole === "Student") {
+            op = `<tr><td>${v.regname}</td><td>${v.regemail}</td><td>${v.regpassword}</td><td>${v.regrole}</td><td><button onclick="del(${i})">delete</button></td></tr>`;
+            document.querySelector("#studenttable").innerHTML += op;
+          }
+        });
+      }
+      pages();
+
+      function del(i) {
+        console.log(i);
+        
+        let a = localStorage.getItem("register");
+        let b = JSON.parse(a);
+        console.log(b);
+        
+        b.splice(i, 1);
+        console.log(b);
+        
+        localStorage.setItem("register", JSON.stringify(b));
+        window.location.reload();
+      }
+
+      function deleteall(){
+        localStorage.removeItem("register");
+      }
+    </script>
+  </body>
+</html>
